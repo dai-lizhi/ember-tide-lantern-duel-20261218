@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — Lantern Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" width="1280" height="720" aria-hidden="true"></canvas>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBER <em>&amp;</em> TIDE</div>
+    <div id="match-info">Lantern Duel</div>
+    <div class="top-actions">
+      <button id="help-btn" type="button">? How to play</button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+    </div>
+  </header>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-card">
+      <div class="title-suits" aria-hidden="true"><span class="s-ember">◆</span><span class="s-tide">●</span><span class="s-grove">▲</span><span class="s-star">★</span></div>
+      <h1>Ember <em>&amp;</em> Tide</h1>
+      <p class="subtitle">— LANTERN DUEL —</p>
+      <p class="blurb">A harbour card duel at dusk. Spend lantern-light to play
+        Ember, Tide, Grove and Star cards, chain suits for combo damage,
+        shield your hull, and sink three rival captains before your own
+        lanterns go dark.</p>
+      <div class="title-rules">
+        <div><b>◆ Ember</b><span>burns hard</span></div>
+        <div><b>● Tide</b><span>shields &amp; draws</span></div>
+        <div><b>▲ Grove</b><span>mends the hull</span></div>
+        <div><b>★ Star</b><span>wild &amp; bright</span></div>
+      </div>
+      <label class="diff-label" for="difficulty">Rival strength</label>
+      <select id="difficulty">
+        <option value="0">Harbour Novice — gentle</option>
+        <option value="1" selected>Bazaar Duelist — fair fight</option>
+        <option value="2">Moon Archivist — ruthless</option>
+      </select>
+      <button id="start-btn" class="big-btn" type="button">▶ &nbsp;Light the lanterns — start duel</button>
+      <p class="keys-hint">Mouse: click a card to play it &nbsp;·&nbsp; Keyboard: ← → choose, Enter play, E end turn, 1–7 quick-play</p>
+    </div>
+  </section>
+
+  <!-- Battle table (filled by main.js) -->
+  <section id="battle-screen" class="screen hidden">
+    <div id="opponent-row"></div>
+    <div id="table-row"></div>
+    <div id="player-row"></div>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="screen hidden">
+    <div class="title-card" id="end-card"></div>
+  </section>
+
+  <div id="help-overlay" class="hidden" role="dialog" aria-label="How to play">
+    <div class="help-card">
+      <h2>How to play</h2>
+      <ul>
+        <li>Each turn your <b>lantern-light</b> refills and grows by 1 (max 8). Cards cost light — the number in the gold coin.</li>
+        <li>Click a glowing card (or ← → + Enter) to play it. Attack cards damage the rival; shield blocks damage; Grove mends you.</li>
+        <li><b>Combo:</b> playing a card whose suit matches the last card you played this turn adds <b>+2 damage</b> (Star matches everything).</li>
+        <li>Press <b>End turn</b> (E) and the rival captain plays their hand against you.</li>
+        <li>Reduce the rival to <b>0 hull</b> to win the duel, then face the next, stronger captain. If your hull hits 0, the lanterns go dark.</li>
+      </ul>
+      <button id="help-close" class="big-btn" type="button">Back to the table</button>
+    </div>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+</main>
+<script src="src/audio.js"></script>
+<script src="src/cards.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
